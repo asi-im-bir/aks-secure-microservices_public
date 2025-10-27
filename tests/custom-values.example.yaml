@@ -1,0 +1,105 @@
+# ==========================================================
+# 🛍️ AKS Secure Microservices - Example Helm Values
+# Copy this file to `custom-values.yaml` and replace the
+# placeholder values with your real configuration.
+#
+# ⚠️ DO NOT commit your actual secrets or credentials!
+# ==========================================================
+
+# ----------------------------------------------------------
+# 🏷️ General configuration
+# ----------------------------------------------------------
+app:
+  name: aks-store-demo
+  environment: dev
+  namespace: pets
+  replicaCount: 2
+  imagePullPolicy: IfNotPresent
+
+# ----------------------------------------------------------
+# ☁️ Container image repositories
+# ----------------------------------------------------------
+image:
+  repository: myregistry.azurecr.io/aks-store-demo
+  tag: latest
+
+# ----------------------------------------------------------
+# 🧠 AI Service (Optional - Azure OpenAI / OpenAI)
+# ----------------------------------------------------------
+aiService:
+  enabled: true
+  environment:
+    USE_AZURE_OPENAI: true                 # Set false if using OpenAI API directly
+    AZURE_OPENAI_DEPLOYMENT_NAME: "<your-deployment-name>"
+    AZURE_OPENAI_ENDPOINT: "https://<your-endpoint>.openai.azure.com/"
+    OPENAI_API_KEY: "<your-api-key>"
+    OPENAI_ORG_ID: "<your-org-id-if-using-openai>"
+
+# ----------------------------------------------------------
+# 🌐 MongoDB configuration
+# ----------------------------------------------------------
+mongodb:
+  connectionString: "mongodb://<username>:<password>@<host>:27017/store"
+  database: "storedb"
+
+# ----------------------------------------------------------
+# 🚌 RabbitMQ configuration
+# ----------------------------------------------------------
+rabbitmq:
+  connectionString: "amqp://<username>:<password>@<host>:5672"
+  queueName: "orders"
+
+# ----------------------------------------------------------
+# 🔑 Azure Key Vault (optional integration)
+# ----------------------------------------------------------
+keyVault:
+  enabled: false
+  vaultName: "<your-key-vault-name>"
+  secretNames:
+    - openai-api-key
+    - cosmos-connection
+    - rabbitmq-connection
+
+# ----------------------------------------------------------
+# 🌍 Azure Cosmos DB configuration
+# ----------------------------------------------------------
+cosmosdb:
+  endpoint: "https://<your-account>.documents.azure.com:443/"
+  databaseName: "storedb"
+  containerName: "products"
+  key: "<your-cosmos-key>"
+
+# ----------------------------------------------------------
+# 🕵️‍♂️ Observability and monitoring
+# ----------------------------------------------------------
+monitoring:
+  applicationInsights:
+    enabled: true
+    connectionString: "<your-app-insights-connection-string>"
+  logAnalytics:
+    workspaceId: "<your-workspace-id>"
+  grafana:
+    enabled: true
+    dashboardFolder: "/grafana/dashboards"
+
+# ----------------------------------------------------------
+# 🔐 Security and networking
+# ----------------------------------------------------------
+security:
+  enableTLS: true
+  allowedIPs:
+    - "0.0.0.0/0"        # Example - restrict in production
+  serviceAccount:
+    create: true
+    name: aks-store-sa
+
+# ----------------------------------------------------------
+# ⚙️ Miscellaneous
+# ----------------------------------------------------------
+resources:
+  limits:
+    cpu: "500m"
+    memory: "512Mi"
+  requests:
+    cpu: "200m"
+    memory: "256Mi"
