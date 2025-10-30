@@ -1,34 +1,51 @@
+# 🏬 AKS Store Demo — Secure, AI-Enhanced Microservices Application
+
+## 🌐 Overview
+The **AKS Store Demo** is a realistic **cloud-native retail application** composed of multiple containerized microservices deployed on **Azure Kubernetes Service (AKS)**.  
+It demonstrates **modern DevSecOps practices**, **event-driven design**, and **polyglot architecture** — integrating multiple programming languages, open-source services, and **AI capabilities**.
+
 ---
-page_type: sample
-name: AKS Store Demo 🛍️
-urlFragment: aks-store-demo
-description: |
-  A comprehensive reference application demonstrating the deployment and management of a containerized microservices architecture within an Azure Kubernetes Service (AKS) cluster. This solution showcases best practices for service integration, observability, and infrastructure-as-code (IaC) using a variety of Azure services.
 
-languages:
-  - azdeveloper
-  - go
-  - javascript
-  - rust
-  - nodejs
-  - python
+## 🚀 Key Features
+- 🧩 **Polyglot microservices** built with **Golang, JavaScript, Rust, Python, and Vue.js**  
+- ⚡ **Event-driven order processing** using **RabbitMQ** and **MongoDB**  
+- 🤖 **AI-powered product descriptions** generated via **OpenAI / Azure OpenAI (GPT-3)**  
+- 🔄 **CI/CD-ready deployment** on AKS or any Kubernetes environment  
+- 💻 **Developer flexibility:** run locally with Docker Compose or in **GitHub Codespaces**  
+- ⚙️ **Infrastructure-as-Code** aligned with **Azure CLI**, **YAML manifests**, and **container registries (GHCR, MCR)**  
 
-tools:
-  - bicep
-  - terraform
-  - dockerfile
+---
 
-products:
-  - azure ☁️
-  - azure-kubernetes-service 🚢
-  - azure-openai ✨
-  - azure-cosmos-db 🌐
-  - azure-container-registry 📦
-  - azure-service-bus 🚌
-  - azure-monitor 📈
-  - azure-log-analytics 🔍
-  - azure-managed-grafana 📊
-  - azure-key-vault 🔑
+## 🏗️ Architecture Summary
+
+| Service | Language | Description |
+|----------|-----------|-------------|
+| `makeline-service` | Go | Processes queued orders and completes fulfillment |
+| `order-service` | JavaScript | Handles new customer orders |
+| `product-service` | Rust | Manages product CRUD operations |
+| `store-front` | Vue.js | Public storefront for customers |
+| `store-admin` | Vue.js | Admin dashboard for staff and order management |
+| `virtual-customer` / `virtual-worker` | Rust | Simulates order creation and completion activity |
+| `ai-service` | Python | Optional GPT-3 integration for product content generation |
+
+---
+
+## 🔐 Security & DevOps Context
+- 🛡️ Demonstrates **secure-by-default AKS deployment principles** (aligned with **ISO 27001 A.14** / **NIST CSF**)  
+- 🧱 Supports **containerized isolation**, **API modularity**, and **AI integration**  
+- 🧩 Enables **continuous deployment pipelines** via **Azure CLI** and **GitHub Actions**  
+- 📊 Observability integration via **Azure Monitor**, **Log Analytics**, and **Grafana**
+
+---
+
+## 💼 Value for Organizations
+This project showcases hands-on expertise in:
+- **Kubernetes orchestration**  
+- **Microservices security**  
+- **DevSecOps automation**  
+- **AI-enhanced infrastructure design**
+--
+It demonstrates the ability to design **scalable, observable, and automatable systems** that align with modern **compliance and governance frameworks** — valuable for roles in **Cloud Security**, **DevSecOps**, or **Infrastructure Engineering**.
 ---
 ---
 # AKS Store Demo
